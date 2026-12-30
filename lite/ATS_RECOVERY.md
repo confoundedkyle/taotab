@@ -6,9 +6,9 @@ taoTAB Lite intentionally continues to work as a single offline HTML file. It do
 
 ## Before the outage
 
-1. Open **Settings → Primary ATS** and choose Ashby, Greenhouse, or Generic / any ATS.
+1. Open **Settings → Primary ATS** and choose your primary ATS from 16 named profiles or Generic / any ATS. See [coverage matrix](ATS_COVERAGE.md).
 2. Enter the real requisition ID and, when available, internal ATS job ID in each requisition's **ATS recovery mapping** section.
-3. For existing candidates, keep their original ATS reference, actual candidate and application IDs, and email. For Greenhouse, record reviewed first and last names separately. If you want API stage restoration, enter the job-specific **destination ATS stage ID** and **pre-outage ATS stage ID** (actual baseline before the outage).
+3. For existing candidates, keep their original ATS reference, actual candidate and application IDs, and email. Record reviewed first and last names separately, especially for vendors that require structured names. If you want API stage restoration, enter the job-specific **destination ATS stage ID** and **pre-outage ATS stage ID** (actual baseline before the outage).
 4. Save encrypted backups. Keep hiring attachments only on approved devices or storage.
 
 ## When the ATS is back
@@ -20,9 +20,9 @@ Open **Recovery → Download ATS recovery ZIP**. Extract the ZIP into approved, 
 - The original document bytes in `documents/`, with an attachment index linking files to requisitions/candidates.
 - Ashby: reviewed-new-candidate CSV with candidate name/email and job mapping, plus a candidate-follow-up CSV.
 - Greenhouse: reviewed-new-candidate CSV with First name / Last name / Email / Job, and a ZIP containing locally eligible candidate-linked resume files.
-- Ashby/Greenhouse: a separate `recover.py` and readable `README.txt` with local recovery instructions.
+- Eleven API-enabled profiles: a separate `recover.py` and readable `README.txt` with local recovery instructions.
 
-The ZIP is **not encrypted**. Do not upload it wholesale or commit it to GitHub. Keep an encrypted backup too. The candidate CSV omits candidates with existing ATS IDs, missing/duplicate emails, missing job identifiers, already reconciled revisions, archived or inactive records, and Greenhouse records without reviewed first and last names. Remaining CSV rows **still need live duplicate checks** before import. The demo is explicitly marked fictional and the connector refuses demo workspaces.
+The ZIP is **not encrypted**. Do not upload it wholesale or commit it to GitHub. Keep an encrypted backup too. The candidate CSV omits candidates with existing ATS IDs, missing/duplicate emails, missing job identifiers, already reconciled revisions, archived or inactive records, and records without reviewed first and last names for providers requiring structured names. Remaining CSV rows **still need live duplicate checks** before import. The demo is explicitly marked fictional and the connector refuses demo workspaces.
 
 ### 1. Bulk import (no API credentials)
 
@@ -33,6 +33,8 @@ The ZIP is **not encrypted**. Do not upload it wholesale or commit it to GitHub.
 **Greenhouse**: In your authorized account, use Configure → Bulk Import → Candidates. Verify the current vendor template and map the candidate CSV's four fields, then map each job to the exact open job. If the CSV uploader instead requires its own downloaded spreadsheet, copy the reviewed rows into that template. The separate resumes ZIP can be provided to Greenhouse's resume-upload step, but Greenhouse matches the email it parses from each resume to the import spreadsheet. Verify every candidate-to-file association. Access depends on subscriptions/permissions; candidate creation can send compliance emails. This CSV does not attempt to choose a milestone or overwrite existing dispositions.
 
 [Official Greenhouse bulk candidate import](https://support.greenhouse.io/hc/en-us/articles/360053674012-Bulk-import-candidates-from-spreadsheet).
+
+**Other named profiles**: a provider-specific README, reviewed candidate mapping CSV and document mapping CSV guide the recovery. Their CSVs are mapping worksheets, not certified vendor-native templates.
 
 **Generic**: The ZIP gives you a candidate review sheet, all field-level CSV exports, original documents, and full structured state. Map to your ATS's own template. No universal CSV/connector is guaranteed.
 
@@ -82,7 +84,7 @@ For safety, missing/ambiguous identities, mismatched baseline stages, terminal a
 
 ## Developer maintenance
 
-The app is dependency-free at runtime. `ats/recover.py`, `ats/README.txt`, and `ats/ui.js` are embedded into `index.html` so the ZIP can be generated offline. After editing these assets, run `python ats/sync_embed.py` from the Lite directory and re-run the package and connector tests.
+The app is dependency-free at runtime. `ats/recover.py`, `ats/README.txt`, and `ats/ui.js` are embedded into `index.html` so the ZIP can be generated offline. After editing `ats/expanded.py`, run `python ats/sync_connectors.py` to regenerate the standalone helper. After editing any embedded assets, run `python ats/sync_embed.py` from the Lite directory and re-run the package and connector tests.
 
 ```sh
 npm install
@@ -92,3 +94,8 @@ npm run test:connectors
 ```
 
 Run browser suites independently, with `BROWSER_ENGINE=firefox` or `BROWSER_ENGINE=webkit` to select the alternate engine. On PowerShell, set `$env:BROWSER_ENGINE="firefox"` first. `npm test` defaults to Chromium. See [QA.md](QA.md) for actual tested versions and limitations.
+
+
+## Expanded provider support
+
+See [ATS coverage matrix](ATS_COVERAGE.md) for all sixteen systems, supported operations, and source links. The extracted [helper instructions](ats/README.txt) include the required tenant configuration and credentials for each direct adapter. Workday and iCIMS use tenant-specific admin IDs. SAP and Oracle only update existing applications; ADP, UKG, Paylocity, Paradox and JazzHR are export/partner profiles. The implementation is tested using simulated contracts, not actual customer tenants. Run authorized sandbox validation before any live transfer.

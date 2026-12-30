@@ -13,9 +13,9 @@ Use the fictional demo to practice first. Then create an encrypted workspace, ch
 - Requisitions, candidate pipeline, interviews, hiring panels, documents, scorecards, feedback, notes, incident and recovery reporting.
 - Encrypted browser autosave and portable JSON state; optional linked local files where the browser supports the File System Access API.
 - CSV import/export and offline panelist feedback requests and responses.
-- Select your primary ATS in Settings. Recovery exports a vendor-aware ZIP for Ashby, Greenhouse, or generic manual mapping. Optional local API connectors use a read-only preview and explicit approval before transfers; API access is not needed for Lite.
+- Select your primary ATS in Settings. Recovery exports a vendor-aware ZIP for 16 named ATS profiles or generic mapping. Eleven optional local API adapters (including existing-only Oracle and SAP) use a read-only preview and explicit approval; five profiles use reviewed exports or authorized partner integration. API access is not needed for Lite. No adapter is live-tenant certified.
 - Light and dark modes, inline help, and mobile-friendly navigation.
 
 Lite is **single-user** and is not an ATS replacement. It cannot provide real-time multi-user collaboration or authenticate panelists. Browser storage can be cleared, and passphrases cannot be recovered. Save encrypted backups in approved storage. Unencrypted exports and feedback files contain sensitive hiring information.
 
-[QA release report and test instructions](lite/QA.md) · [ATS recovery guide](lite/ATS_RECOVERY.md).
+[QA release report and test instructions](lite/QA.md) · [ATS recovery guide](lite/ATS_RECOVERY.md) · [ATS coverage matrix](lite/ATS_COVERAGE.md).

@@ -4,7 +4,7 @@ const fs=require('node:fs/promises');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path');
 const URL=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../index.html'))).href;
-const profiles=['generic','ashby','greenhouse'];const checks=[];
+const profiles=['generic','ashby','greenhouse','workday','icims','adp','oracle','ukg','successfactors','paylocity','paradox','smartrecruiters','lever','workable','bamboohr','teamtailor','jazzhr'];const apiProfiles=new Set(['ashby','greenhouse','workday','icims','oracle','successfactors','smartrecruiters','lever','workable','bamboohr','teamtailor']);const checks=[];
 function zipEntries(zip){const map=new Map();let at=0;while(zip.readUInt32LE(at)===0x04034b50){const flags=zip.readUInt16LE(at+6),method=zip.readUInt16LE(at+8),len=zip.readUInt32LE(at+18),n=zip.readUInt16LE(at+26),ex=zip.readUInt16LE(at+28);assert.equal(method,0);assert.equal(flags,0x800);const name=zip.subarray(at+30,at+30+n).toString();assert(!map.has(name)&&!name.includes('..'));let start=at+30+n+ex;map.set(name,zip.subarray(start,start+len));at=start+len}assert.equal(zip.readUInt32LE(at),0x02014b50);assert.equal(zip.readUInt32LE(zip.length-22),0x06054b50);assert.equal(zip.readUInt16LE(zip.length-12),map.size);return map}
 async function waitFor(page,fn,arg,options={}){const until=Date.now()+(options.timeout||10000);do{if(await page.evaluate(fn,arg))return;await new Promise(r=>setTimeout(r,30))}while(Date.now()<until);throw new Error('Timed out checking browser state: '+String(fn).slice(0,160));}
 (async()=>{const name=process.env.BROWSER_ENGINE||'chromium';const engine={chromium,firefox,webkit}[name];const b=await engine.launch(name==='chromium'?{executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']}:{headless:process.env.BROWSER_HEADED!=='1',timeout:60000});try{
@@ -31,7 +31,8 @@ assert.match(zip.get('candidate-review.csv').toString(),/Existing ATS reference/
 const doc=[...zip.entries()].find(([n])=>n.startsWith('documents/'));assert(doc&&doc[1].equals(payload));
 if(profile!=='generic'){
  const csv=zip.get(profile+'/candidate-import-REVIEW-FIRST.csv').toString();assert.match(csv,/qa@example.invalid/);assert(!csv.includes('existing@example.invalid'));
- assert.equal(zip.get('recover.py').toString(),await fs.readFile(path.join(__dirname,'../ats/recover.py'),'utf8'));
+ assert(zip.has(profile+'/README.txt')&&zip.has(profile+'/recovery-mapping.csv')&&zip.has(profile+'/document-mapping.csv'));
+ if(apiProfiles.has(profile))assert.equal(zip.get('recover.py').toString(),await fs.readFile(path.join(__dirname,'../ats/recover.py'),'utf8'));else assert(!zip.has('recover.py'));
  if(profile==='ashby')assert.match(zip.get('ashby/followups-REVIEW-FIRST.csv').toString(),/QA follow up/);
  if(profile==='greenhouse'){assert.match(csv,/First name/);assert.match(csv,/Last name/);const resumes=zipEntries(zip.get('greenhouse/resumes-REVIEW-FIRST.zip'));assert([...resumes.values()].some(x=>x.equals(payload)))}
 }else assert(!zip.has('recover.py'));

@@ -57,7 +57,7 @@ Set `CHROMIUM_PATH` to an installed Chromium executable if needed; set `AXE_PATH
 - The linked-file write/reopen/change-conflict logic was exercised through a simulated File System Access API handle in a real Chromium browser. Test a physical local JSON file with the native picker and permission prompts on Windows Chrome/Edge.
 - Firefox and Safari were not directly tested. Browsers lacking the File System Access API can use manual download/open JSON.
 - Automated accessibility scans are not a complete accessibility certification. Manual screen-reader, keyboard-only, and visual testing across devices remains recommended.
-- Lite has no multi-user synchronization, external calendar integration, authenticated panelist identity, server, or ATS integration. This is intentionally a continuity tool; not a penetration test or a certification for production handling of personal data.
+- Lite has no multi-user synchronization, external calendar integration, authenticated panelist identity or server. The optional separate ATS recovery helper was added in the follow-up releases below. This is intentionally a continuity tool; not a penetration test or a certification for production handling of personal data.
 
 Use fictional data first. Before updating an existing installation, download an encrypted backup from your current file and keep it in approved storage; open the backup in the new file if needed. Never store candidate data or passphrases in GitHub.
 
@@ -91,3 +91,21 @@ BROWSER_ENGINE=firefox node tests/smoke.cjs
 BROWSER_ENGINE=webkit node tests/ats-package.cjs
 ```
 See [ATS_RECOVERY.md](ATS_RECOVERY.md) for permissions, provider documentation, import steps and supported operations.
+
+## Expanded connector release — December 29, 2026 (Mountain Time)
+
+The primary ATS selector now includes all ten providers in the November 2026 US job-posting sample, plus six additional named systems and a generic profile. See [ATS_COVERAGE.md](ATS_COVERAGE.md) for the ranking methodology, source links, exact write capabilities, limitations and product-specific access requirements.
+
+**Eleven API recovery adapters:** Ashby, Greenhouse, Workday, iCIMS, Lever, Workable, BambooHR, SmartRecruiters, Teamtailor, SAP SuccessFactors (existing applications only), and Oracle Recruiting Cloud (existing applications only). Five other named profiles provide vendor-aware mapping/export, not an advertised direct connector.
+
+### Automated QA
+
+- **39/39 Python tests passed.** The original 14 and 25 additional expanded scenarios exercise every implemented provider against synthetic response fixtures: new records where supported, existing records, exact identity/job/application readback, active-stage moves, optional notes and attachments by capability, re-run idempotency, explicit stale-baseline blocking, archive/inactive/closed records, wrong mapping IDs, duplicate email cases, invalid hosts, and terminal-stage filtering.
+- Chromium 158: all 18 end-to-end workflow groups, 11 edge groups, and 17 automated accessibility scans still passed. The expanded encrypted-workspace ZIP suite passed all 18 groups (17 profiles + demo marker) before final helper hardening; the final release's 17-profile user-triggered download matrix passed, including exact embedded-helper bytes and export-only exclusion.
+- WebKit 26.5 (Linux): 18/18 full encrypted-workspace ZIP groups (17 profiles plus demo marker), and all 17 final-release profile download checks passed. Safari's native macOS/iOS browser still requires an acceptance test.
+- Firefox 137 (Playwright 1.52.0): 18/18 full encrypted-workspace ZIP groups (17 profiles plus demo marker), and all 17 final-release profile download checks passed. Firefox 151 could not initialize its headless compositor on this run, so the separately installed 137 engine was used; Firefox 151 passed the earlier release’s full workflow/edge and package tests.
+- Browser demo mode does not use a server, sends no HTTP(S) requests, and every generated demo ZIP is marked fictional. Every profile's ZIP contains candidate review, complete workspace, reports, document mapping and raw file payloads where present. Mock API tests never send live recruiting data, and the CLI rejects demo workspaces.
+
+The source includes the repeatable `tests/ats-package.cjs`, `tests/ats-profile-matrix.cjs`, and `ats/test_expanded.py` suites. The final browser matrix uses actual profile settings and download controls rather than injecting recovery output.
+
+**Release gate:** no live ATS production or sandbox credentials were available. Provider-specific response shapes and tenant settings must be confirmed in an authorized sandbox before any real transfer. Unsupported fields and restricted providers have explicit manual mapping files. No guarantee of native bulk-import template compatibility except documented workflows; even those require review. Actual native Safari and native OS document-picker testing remain outstanding.

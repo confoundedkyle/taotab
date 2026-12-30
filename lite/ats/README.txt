@@ -70,3 +70,37 @@ The API copies candidate files as admin-only 'other' attachments, preserving exi
 OTHER ATS
 Use the generic exports and original documents as your mapping source. No claim of a universal import schema.
 Native scorecards, interview scheduling, hiring decisions, req creation/approval, users, and role assignments remain manual.
+
+EXPANDED ATS PROFILES (all require authorized tenant setup and synthetic sandbox validation)
+The selected profile folder contains its README, a mapping CSV and document mapping.
+For providers other than Ashby/Greenhouse, the candidate CSV is a review/mapping worksheet,
+NOT a certified native import template. Remap headers to the actual tenant import format.
+Export-only profiles contain no recover.py. Oracle and SAP support EXISTING applications only.
+
+Additional helper configuration (set environment variables, or enter prompts; no saved secrets):
+- Workday SOAP Recruiting v45.2: WORKDAY_HOST (e.g. wd5-services1.myworkday.com),
+  WORKDAY_TENANT, WORKDAY_USERNAME, WORKDAY_PASSWORD, WORKDAY_OPEN_STATUS_IDS,
+  WORKDAY_INITIAL_STAGE_ID, WORKDAY_ACTIVE_STAGE_IDS. Optional WORKDAY_ATTACHMENT_CATEGORY_WID
+  enables candidate-level file uploads with your approved private category. New candidate +
+  application only; existing application stage changes and appending another application manual.
+- iCIMS: ICIMS_CUSTOMER_ID, ICIMS_CLIENT_ID, ICIMS_CLIENT_SECRET, ICIMS_CANDIDATE_FOLDER_ID,
+  ICIMS_OPEN_JOB_FOLDER_IDS, ICIMS_INITIAL_STATUS_ID, ICIMS_ACTIVE_STATUS_IDS.
+  Optional ICIMS_OAUTH_AUDIENCE overrides the default https://api.icims.com/v1/ if instructed by iCIMS.
+- Lever: LEVER_REGION (us/eu), LEVER_API_KEY, LEVER_ACTOR_ID (authorized user UUID).
+- Workable: WORKABLE_SUBDOMAIN, WORKABLE_TOKEN, WORKABLE_MEMBER_ID (authorized recruiter).
+- BambooHR: BAMBOOHR_SUBDOMAIN, BAMBOOHR_API_KEY, BAMBOOHR_ACTIVE_STATUS_IDS.
+- SmartRecruiters: SMARTRECRUITERS_API_KEY (authorized X-SmartToken).
+- Teamtailor: TEAMTAILOR_REGION (eu/na), TEAMTAILOR_API_KEY, API version 20261106.
+- SAP SuccessFactors: SAP_API_HOST, SAP_ACCESS_TOKEN (authorized OAuth bearer),
+  SAP_OPEN_STATUS_IDS (internalStatus), SAP_ACTIVE_APPLICATION_STATUS_IDS.
+  Existing, non-anonymized applications only. Templates and privacy consent need manual intake.
+- Oracle: ORACLE_API_HOST, ORACLE_ACCESS_TOKEN (authorized OAuth bearer),
+  ORACLE_OPEN_PHASE_STATES, ORACLE_ACTIVE_PHASE_STATES (each PhaseId-StateId).
+  Optional ORACLE_ATTACHMENT_CATEGORY enables approved attachments. Existing application only.
+  Enter CandidatePersonId, RequisitionId, JobApplicationId and phase-state IDs in Lite.
+Comma-separated ID lists must be confirmed by the ATS administrator for the exact tenant and
+requisition process. Do not use offer, hired, rejected, withdrawn, closed, deleted or final stages.
+Provider permissions/required fields, API version and privacy rules may vary. Review every row,
+do not use a live tenant as a test environment, and use fallback mapping exports if API access fails.
+ADP Recruiting, UKG Pro, Paylocity, JazzHR and Paradox have export/partner recovery profiles;
+they are not advertised as direct API connectors. Connect Paradox's underlying ATS where possible.
