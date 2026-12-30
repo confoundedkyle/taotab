@@ -15,7 +15,7 @@ function entries(b){let m=new Map(),at=0;while(b.readUInt32LE(at)===0x04034b50){
  assert(m.has('workspace.json')&&m.has('candidate-review.csv')&&m.has('reports/attachment-index.csv'));
  const state=JSON.parse(m.get('workspace.json'));assert.equal(state.fictionalDemo,true);assert.equal(state.settings.atsProfile,profile);
  if(profile!=='generic'){assert(m.has(profile+'/README.txt')&&m.has(profile+'/recovery-mapping.csv')&&m.has(profile+'/candidate-import-REVIEW-FIRST.csv')&&m.has(profile+'/document-mapping.csv'));}
- if(api.has(profile))assert.equal(m.get('recover.py').toString(),helper);else assert(!m.has('recover.py'));
+ if(api.has(profile)){assert.equal(m.get('recover.py').toString(),helper);assert.equal(m.get('TAOTAB-LICENSE.txt').toString(),await fs.readFile(process.env.LITE_LICENSE_PATH||path.join(__dirname,'../../LICENSE'),'utf8'));}else assert(!m.has('recover.py')&&!m.has('TAOTAB-LICENSE.txt'));
  console.log('PASS',name,profile,'selected, package downloaded, demo protected, helper/exports verified');
  }
  assert.deepEqual(remote,[]);assert.deepEqual(errors,[]);console.log('Profile matrix checks passed:',expected.length);

@@ -32,7 +32,7 @@ const doc=[...zip.entries()].find(([n])=>n.startsWith('documents/'));assert(doc&
 if(profile!=='generic'){
  const csv=zip.get(profile+'/candidate-import-REVIEW-FIRST.csv').toString();assert.match(csv,/qa@example.invalid/);assert(!csv.includes('existing@example.invalid'));
  assert(zip.has(profile+'/README.txt')&&zip.has(profile+'/recovery-mapping.csv')&&zip.has(profile+'/document-mapping.csv'));
- if(apiProfiles.has(profile))assert.equal(zip.get('recover.py').toString(),await fs.readFile(path.join(__dirname,'../ats/recover.py'),'utf8'));else assert(!zip.has('recover.py'));
+ if(apiProfiles.has(profile)){assert.equal(zip.get('recover.py').toString(),await fs.readFile(path.join(__dirname,'../ats/recover.py'),'utf8'));assert.equal(zip.get('TAOTAB-LICENSE.txt').toString(),await fs.readFile(process.env.LITE_LICENSE_PATH||path.join(__dirname,'../../LICENSE'),'utf8'));}else assert(!zip.has('recover.py')&&!zip.has('TAOTAB-LICENSE.txt'));
  if(profile==='ashby')assert.match(zip.get('ashby/followups-REVIEW-FIRST.csv').toString(),/QA follow up/);
  if(profile==='greenhouse'){assert.match(csv,/First name/);assert.match(csv,/Last name/);const resumes=zipEntries(zip.get('greenhouse/resumes-REVIEW-FIRST.zip'));assert([...resumes.values()].some(x=>x.equals(payload)))}
 }else assert(!zip.has('recover.py'));

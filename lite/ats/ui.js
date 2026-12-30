@@ -64,7 +64,7 @@ function buildAtsPackage(){let profile=atsProfile(),rows=atsReviewRows(),newRows
   }
   add(profile+'/document-mapping.csv',csvBytes(['Document ID','Candidate local ID','ATS candidate ID','ATS application ID','Category','ZIP path','Original filename','Archived'],docs.map(d=>{const c=get(d.candidateId)||{};return [d.id,d.candidateId,c.atsCandidateId,c.atsApplicationId,d.category,atsDocPath(d),d.filename,d.archivedAt?'Yes':'No']})));
  }
- if(ATS_API_PROFILES.has(profile))add('recover.py',ATS_CONNECTOR_SOURCE);
+ if(ATS_API_PROFILES.has(profile)){add('recover.py',ATS_CONNECTOR_SOURCE);add('TAOTAB-LICENSE.txt',LITE_LICENSE_TEXT);}
  // Nested ZIP blobs are converted asynchronously before assembling the outer archive.
  return files;
 }

@@ -19,3 +19,25 @@ Use the fictional demo to practice first. Then create an encrypted workspace, ch
 Lite is **single-user** and is not an ATS replacement. It cannot provide real-time multi-user collaboration or authenticate panelists. Browser storage can be cleared, and passphrases cannot be recovered. Save encrypted backups in approved storage. Unencrypted exports and feedback files contain sensitive hiring information.
 
 [QA release report and test instructions](lite/QA.md) · [ATS recovery guide](lite/ATS_RECOVERY.md) · [ATS coverage matrix](lite/ATS_COVERAGE.md).
+
+
+## License and product editions
+
+**taoTAB Lite is free for individual and professional use.** Its existing
+[MIT license](LICENSE) permits reuse under the stated terms, including the
+notice-retention requirement. The complete license is embedded in the standalone
+HTML and can be read offline from its footer. This repository preserves all rights
+previously granted under the MIT license.
+
+**taoTAB Teams and taoTAB Enterprise** are planned, separate commercial offerings
+for company-wide shared workspaces, collaboration, and enterprise capabilities.
+Their new proprietary implementations are not included in this repository and
+will be maintained privately under separate commercial terms. This distinction
+does not place new restrictions on previously MIT-licensed Lite code or prohibit
+independently developed software. No paid subscription is required for this Lite
+release.
+
+taoTAB is created by Kyle Byrd. Retain the license and copyright notices when
+redistributing MIT-licensed material. The MIT license does not confer a separate
+right to imply official affiliation or endorsement. See the
+[third-party notices](THIRD_PARTY_NOTICES.md) for development tooling.

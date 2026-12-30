@@ -109,3 +109,19 @@ The primary ATS selector now includes all ten providers in the November 2026 US 
 The source includes the repeatable `tests/ats-package.cjs`, `tests/ats-profile-matrix.cjs`, and `ats/test_expanded.py` suites. The final browser matrix uses actual profile settings and download controls rather than injecting recovery output.
 
 **Release gate:** no live ATS production or sandbox credentials were available. Provider-specific response shapes and tenant settings must be confirmed in an authorized sandbox before any real transfer. Unsupported fields and restricted providers have explicit manual mapping files. No guarantee of native bulk-import template compatibility except documented workflows; even those require review. Actual native Safari and native OS document-picker testing remain outstanding.
+
+## Licensing clarification — December 30, 2026 (Mountain Time)
+
+The standalone HTML already carried an MIT license, which is preserved verbatim.
+The repository now has a matching root LICENSE, visible offline license details
+on the start screen and workspace, a third-party development tooling notice,
+and a README explaining that separate future Teams and Enterprise proprietary
+implementations are not included in the public Lite repository. API recovery ZIPs
+also include the exact license for the bundled helper (not for candidate data).
+
+Regression checks: the dedicated license test passed start-screen and demo
+keyboard activation, exact license text, mobile wrapping, and offline behavior.
+Chromium's 18 core workflow groups, 17 accessibility scans, and all 17 recovery
+profile matrix downloads passed. The matrix verifies that each API-enabled ZIP
+contains the helper and matching license text; export-only ZIPs contain neither.
+All 39 synthetic Python connector tests passed; no live ATS data was used.

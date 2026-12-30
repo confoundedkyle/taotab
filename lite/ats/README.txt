@@ -26,6 +26,7 @@ Ashby CSV only handles structured records, not the candidate feed or resumes. Re
 
 OPTIONAL ATS API HELPER (requires approved local Python 3.10+; no extra libraries)
 The HTML never connects online and never stores API secrets. The script is a separate admin tool.
+TAOTAB-LICENSE.txt is the MIT license for the bundled taoTAB helper software, not your hiring records.
 On Windows, open a terminal in the extracted package folder (PowerShell or Command Prompt); run:
     py recover.py plan workspace.json
     py recover.py apply workspace.json
