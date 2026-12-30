@@ -43,6 +43,7 @@ function buildAtsPackage(){let profile=atsProfile(),rows=atsReviewRows(),newRows
  let state=plainState();state.settings={...state.settings,atsProfile:profile};if(mode==='demo'||data.settings?.fictionalDemo)state.fictionalDemo=true;
  add('workspace.json',JSON.stringify(state,null,2));add('candidate-review.csv',atsReviewCSV(rows));
  for(const k of kinds){let keys=['id','rev','updated','archivedAt','reconciledRev','reconciledAt','reconciledBy',...schema[k].filter(f=>f!=='content')];add('reports/'+k+'.csv',csvBytes(keys,data.records.filter(r=>r.kind===k).map(r=>keys.map(f=>r[f]))))}
+ add('reports/interview-records.csv',knowCSV());add('reports/interview-stage-outcome.csv',knowCSV(data.records,true));add('reports/interview-records.json',JSON.stringify(knowRows(),null,2));
  add('reports/reconciliation.csv',csvBytes(['Record type','Local ID','Name','Revision','Reconciliation','Archived'],reconcileRows().map(r=>[r.kind,r.id,recordName(r),r.rev,isReconciled(r)?'Reconciled':'Pending',r.archivedAt?'Yes':'No'])));
  let docs=data.records.filter(r=>r.kind==='documents');for(const d of docs)add(atsDocPath(d),unb64(d.content));
  add('reports/attachment-index.csv',csvBytes(['Document ID','Revision','Title','Category','Requisition','Candidate','Original filename','ZIP path','Bytes','Archived'],docs.map(d=>[d.id,d.rev,d.title,d.category,label(d.reqId),label(d.candidateId),d.filename,atsDocPath(d),d.size,d.archivedAt?'Yes':'No'])));

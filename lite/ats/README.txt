@@ -105,3 +105,5 @@ Provider permissions/required fields, API version and privacy rules may vary. Re
 do not use a live tenant as a test environment, and use fallback mapping exports if API access fails.
 ADP Recruiting, UKG Pro, Paylocity, JazzHR and Paradox have export/partner recovery profiles;
 they are not advertised as direct API connectors. Connect Paradox's underlying ATS where possible.
+
+INTERVIEW ANALYSIS: reports/interview-records.csv uses the original Way of Knowing interview record CSV columns. reports/interview-stage-outcome.csv includes stage and recruiter-recorded round outcome, and reports/interview-records.json includes structured rows. These are supplemental analysis files, not native ATS import templates. Incomplete feedback is preserved in reports/feedback.csv and workspace.json but omitted from analysis exports; exposure to prior feedback is explicitly flagged. Handle these unencrypted files as sensitive hiring records.
