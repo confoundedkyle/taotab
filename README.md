@@ -6,7 +6,9 @@ Created by **Kyle Byrd** · A [TAOMAXXING](https://taomaxxing.substack.com/) pro
 
 ## taoTAB Lite
 
-[Open the source file](lite/index.html) and use GitHub's **Download raw file** button to save it as `taoTAB_Lite.html`. Open the downloaded file in a current desktop browser such as Chrome or Edge. No installation, server, ChatGPT login, or subscription is required.
+**[Download taoTAB Lite (free)](https://github.com/confoundedkyle/taotab/releases/latest/download/taoTAB_Lite.html)** — always links to the latest published standalone HTML release. Open the downloaded file in a current desktop browser such as Chrome or Edge. No installation, server, ChatGPT login, or subscription is required.
+
+[Release history](https://github.com/confoundedkyle/taotab/releases) · [View source](lite/index.html). For maintainers: bump the Lite version in `lite/package.json` after QA, then run the **Publish taoTAB Lite** workflow on `main`. The stable download URL stays the same; existing release assets are not overwritten.
 
 Use the fictional demo to practice first. Then create an encrypted workspace, choose and retain your own 12+ character passphrase, and configure your recruiting process. The supplied source contains fictional demonstration data only; do not commit workspace JSON, candidate files, or other recruiting data into this repository.
 
