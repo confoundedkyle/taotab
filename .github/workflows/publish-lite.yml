@@ -1,0 +1,55 @@
+name: Publish taoTAB Lite
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-lite.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: taotab-lite-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_COMMIT: ${{ github.sha }}
+    steps:
+      - name: Publish the immutable standalone HTML for this version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(gh api "repos/$GH_REPO/contents/lite/package.json?ref=$RELEASE_COMMIT" --jq '.content' | base64 --decode | jq -er '.version')"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          gh api "repos/$GH_REPO/contents/lite/index.html?ref=$RELEASE_COMMIT" --jq '.content' | base64 --decode > taoTAB_Lite.html
+          test -s taoTAB_Lite.html
+          grep -qi '^<!doctype html>' taoTAB_Lite.html
+          sha256sum taoTAB_Lite.html
+          if gh release view "$tag" --json isDraft,isPrerelease,url > existing.json 2>/dev/null; then
+            echo "Release $tag already exists; no published asset will be overwritten."
+            exit 0
+          fi
+          cat > release-notes.md <<'NOTES'
+          **ATS offline? A+ Plan B.**
+
+          Free individuals-only public preview of taoTAB Lite.
+
+          Download `taoTAB_Lite.html`, open it in a current desktop browser and try the fictional demo. No installation or account is required. Keep encrypted backups and use approved storage for real recruiting data.
+
+          Browser-engine regression tests have been performed; live ATS tenant integrations and native Safari/physical-device testing have not been certified. See the repository's QA report and ATS recovery guide.
+
+          Created by Kyle Byrd · A TAOMAXXING project. MIT license embedded in the HTML. Teams and Enterprise are separate planned products.
+          NOTES
+          gh release create "$tag" taoTAB_Lite.html --target "$RELEASE_COMMIT" --title "taoTAB Lite $tag · Public preview" --notes-file release-notes.md --draft
+          gh release edit "$tag" --draft=false --latest
+          gh release view "$tag" --json tagName,url,isDraft,assets --jq '{tagName,url,isDraft,assets:[.assets[].name]}'
