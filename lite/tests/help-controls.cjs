@@ -25,7 +25,7 @@ for(const [width,height,touch,dark] of widths.filter(v=>!process.env.CONTROL_WID
    const msg=await p.locator('#helpMessage').textContent();const expected=await p.evaluate(k=>HELP[k],k);assert(expected?.trim(),k);assert.equal(msg,expected);
    assert.match(await p.locator('#helpTitle').textContent(),/\S/);
    assert.equal(await button.getAttribute('aria-haspopup'),'dialog');
-   const visible=await detail.evaluate(d=>{const q=d.querySelector('#helpMessage'),r=d.getBoundingClientRect(),t=q.getBoundingClientRect(),x=(t.left+t.right)/2,y=(t.top+t.bottom)/2,top=document.elementFromPoint(x,y);return {onscreen:r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,textInView:t.left>=r.left-1&&t.right<=r.right+1&&t.top>=r.top-1&&t.bottom<=r.bottom+1,uncovered:!!top&&(top===q||q.contains(top)),textFit:q.scrollWidth<=q.clientWidth+1};});
+   const visible=await detail.evaluate(d=>{const q=d.querySelector('#helpMessage'),r=d.getBoundingClientRect(),t=q.getBoundingClientRect(),c=d.querySelector('#helpContent'),cr=c.getBoundingClientRect(),x=(t.left+t.right)/2,y=(Math.max(t.top,cr.top)+Math.min(t.bottom,cr.bottom))/2,top=document.elementFromPoint(x,y),footer=d.querySelector('#closeHelp').getBoundingClientRect();return {onscreen:r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,textInView:t.left>=cr.left-1&&t.right<=cr.right+1&&Math.min(t.bottom,cr.bottom)>Math.max(t.top,cr.top),uncovered:!!top&&(top===q||q.contains(top)),textFit:q.scrollWidth<=q.clientWidth+1,footerVisible:footer.bottom<=r.bottom+1};});
    assert(Object.values(visible).every(Boolean),surface+' '+k+' '+JSON.stringify(visible));
    assert.equal(await p.evaluate(()=>document.activeElement?.id),'closeHelp');
  }
@@ -33,7 +33,7 @@ for(const [width,height,touch,dark] of widths.filter(v=>!process.env.CONTROL_WID
    const list=root.locator('button[data-help]:visible');const count=await list.count();assert(count>0,surface+' has no visible help controls');
    for(let i=0;i<count;i++){
     const button=list.nth(i),k=await button.getAttribute('data-help');assert(k);
-    assert.equal(await button.getAttribute('type'),'button');assert(!(await button.evaluate(b=>!!b.closest('label'))),surface+' '+k+' nested in a label');
+    assert.equal(await button.getAttribute('type'),'button');if(await button.evaluate(b=>b.classList.contains('help-trigger'))){const dims=await button.evaluate(b=>{const r=b.getBoundingClientRect(),s=b.firstElementChild.getBoundingClientRect();return [r.width,r.height,s.width,s.height]});assert(dims[0]>=24&&dims[1]>=24&&dims[2]<=18.5&&dims[3]<=18.5,'icon or tap target size '+dims);}assert(!(await button.evaluate(b=>!!b.closest('label'))),surface+' '+k+' nested in a label');
     const before=await formValues(root);
     await click(button);await assertDialog(button,k,surface);
     if(inEditor)assert(await p.locator('#modal').evaluate(d=>d.open),'editor closed by help');
