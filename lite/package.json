@@ -1,7 +1,7 @@
 {
   "name": "taotab-lite-qa",
   "private": true,
-  "version": "1.4.5",
+  "version": "1.4.6",
   "description": "Development-only browser regression tests for taoTAB Lite",
   "scripts": {
     "test": "node tests/smoke.cjs && node tests/edge.cjs && node tests/ats-package.cjs && node tests/ats-profile-matrix.cjs && node tests/license.cjs && node tests/accessibility.cjs && npm run test:controls && npm run test:ux && npm run test:knowing && npm run test:rating && npm run test:status-fit",
