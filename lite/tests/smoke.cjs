@@ -1,3 +1,4 @@
+const {clickNav}=require('./nav-helper.cjs');
 const assert=require('node:assert/strict');
 const {chromium,firefox,webkit}=require('playwright');
 const {pathToFileURL}=require('node:url');
@@ -13,7 +14,7 @@ const browser=await (process.env.BROWSER_ENGINE==='firefox'?firefox:process.env.
 try{
 const context=await browser.newContext({viewport:{width:1440,height:900},acceptDownloads:true});
 const p=await context.newPage();p.setDefaultTimeout(3500);p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept()); 
-const nav=async name=>{await p.locator('nav button[data-id="'+name+'"]').click();await waitFor(p,n=>page===n,name);};
+const nav=async name=>{await clickNav(p,name);await waitFor(p,n=>page===n,name);};
 const action=(a,id)=>p.locator('[data-action="'+a+'"]'+(id===undefined?'':'[data-id="'+id+'"]')).first();
 const field=n=>p.locator('#editor [name="'+n+'"]');
 const fill=async values=>{for(const [k,v] of Object.entries(values)){const el=field(k); if(await el.evaluate(e=>e.tagName)==='SELECT') await el.selectOption(v);else await el.fill(String(v));}};

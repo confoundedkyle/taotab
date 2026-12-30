@@ -1,3 +1,4 @@
+const {clickNav}=require('./nav-helper.cjs');
 /* Control-level user QA: click/type/fill, save, reopen, edit every record field,
    test current validation, special characters, leading multiline blank lines,
    search focus, credentials, settings, panelist export, and encrypted reload. */
@@ -19,7 +20,7 @@ const normValue=(n,v)=>n==='headcount'?Number(v):trimmed.has(n)?String(v).trim()
 for(const [width,height,touch] of [[1440,900,false],[390,844,true],[320,640,true]].filter(v=>!process.env.CONTROL_WIDTH||String(v[0])===process.env.CONTROL_WIDTH)){
  const ctx=await browser.newContext({viewport:{width,height},hasTouch:touch,acceptDownloads:true});const p=await ctx.newPage();p.setDefaultTimeout(10000);const errors=[],remote=[],textKeys=new Set();let typed=0,roundtrips=0,selects=0,validations=0; p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))remote.push(r.url())});p.on('dialog',d=>d.accept());
  const click=async l=>touch?l.tap():l.click();const action=(a,id)=>p.locator('[data-action="'+a+'"]'+(id===undefined?'':'[data-id="'+id+'"]')+':visible').first();
- const nav=async n=>{await click(p.locator('nav [data-id="'+n+'"]'));await waitFor(p,v=>page===v,n)};
+ const nav=async n=>{await clickNav(p,n);await waitFor(p,v=>page===v,n)};
  const editor=p.locator('#editor');const field=n=>editor.locator('[name="'+n+'"]');
  const recs=()=>p.evaluate(()=>structuredClone(localStore.records));
  const read=async id=>(await recs()).find(x=>x.id===id);

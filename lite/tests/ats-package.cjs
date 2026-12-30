@@ -1,3 +1,4 @@
+const {clickNav}=require('./nav-helper.cjs');
 const assert=require('node:assert/strict');
 const {chromium,firefox,webkit}=require('playwright');
 const fs=require('node:fs/promises');
@@ -10,7 +11,7 @@ async function waitFor(page,fn,arg,options={}){const until=Date.now()+(options.t
 (async()=>{const name=process.env.BROWSER_ENGINE||'chromium';const engine={chromium,firefox,webkit}[name];const b=await engine.launch(name==='chromium'?{executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']}:{headless:process.env.BROWSER_HEADED!=='1',timeout:60000});try{
 for(const profile of profiles){
 const c=await b.newContext({acceptDownloads:true,viewport:{width:1280,height:900}});const p=await c.newPage();let remote=[],errors=[];p.on('request',r=>{if(/^https?:/.test(r.url()))remote.push(r.url())});p.on('dialog',d=>d.accept());p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(8000);
-const nav=n=>p.locator('nav [data-id="'+n+'"]').click();
+const nav=n=>clickNav(p,n);
 const action=(a,id)=>p.locator('[data-action="'+a+'"]'+(id===undefined?'':'[data-id="'+id+'"]')).first();
 const f=n=>p.locator('#editor [name="'+n+'"]');
 const fill=async vals=>{for(const [k,v] of Object.entries(vals)){if(await f(k).evaluate(e=>e.tagName)==='SELECT')await f(k).selectOption(v);else await f(k).fill(v)}};
@@ -42,5 +43,5 @@ if(profile!=='generic'){await p.locator('#atsProfile').selectOption('generic');a
 assert.deepEqual(remote,[]);assert.deepEqual(errors,[]);checks.push(profile);console.log('PASS',name,profile,'ZIP, fields, offline state, excluded existing candidate, original bytes, profile persistence');
 }finally{await c.close()}
 }
-const p=await b.newPage({acceptDownloads:true});p.on('dialog',d=>d.accept());await p.goto(URL);await p.locator('#demo').click();await p.locator('nav [data-id=Settings]').click();await p.locator('#atsProfile').selectOption('ashby');await p.locator('[data-action=saveAtsProfile]').click();await waitFor(p,()=>localStore.settings?.atsProfile==='ashby');await p.locator('nav [data-id=Recovery]').click();const [d]=await Promise.all([p.waitForEvent('download'),p.locator('[data-action=atsPackage]').click()]);assert.equal(JSON.parse(zipEntries(await fs.readFile(await d.path())).get('workspace.json')).fictionalDemo,true);console.log('PASS',name,'demo safety marker');checks.push('demo');await p.close()
+const p=await b.newPage({acceptDownloads:true});p.on('dialog',d=>d.accept());await p.goto(URL);await p.locator('#demo').click();await clickNav(p,'Settings');await p.locator('#atsProfile').selectOption('ashby');await p.locator('[data-action=saveAtsProfile]').click();await waitFor(p,()=>localStore.settings?.atsProfile==='ashby');await clickNav(p,'Recovery');const [d]=await Promise.all([p.waitForEvent('download'),p.locator('[data-action=atsPackage]').click()]);assert.equal(JSON.parse(zipEntries(await fs.readFile(await d.path())).get('workspace.json')).fictionalDemo,true);console.log('PASS',name,'demo safety marker');checks.push('demo');await p.close()
 }finally{await b.close();console.log('Package checks passed:',checks.length)}})().catch(e=>{console.error(e);process.exitCode=1})

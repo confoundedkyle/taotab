@@ -1,3 +1,4 @@
+const {clickNav}=require('./nav-helper.cjs');
 /* Every visible information control, plus conditional editor/feedback surfaces.
    Run with BROWSER_ENGINE=chromium/firefox/webkit. Mobile cases use real touch events. */
 const assert=require('node:assert/strict');
@@ -15,7 +16,7 @@ async function waitFor(p,fn,arg){for(let i=0;i<250;i++){if(await p.evaluate(fn,a
 for(const [width,height,touch,dark] of widths.filter(v=>!process.env.CONTROL_WIDTH||String(v[0])===process.env.CONTROL_WIDTH)){
  const ctx=await browser.newContext({viewport:{width,height},hasTouch:touch,acceptDownloads:true});const p=await ctx.newPage();p.setDefaultTimeout(8500);const errors=[],remote=[],topics=new Set(),keyboardTopics=new Set();p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))remote.push(r.url())});p.on('dialog',d=>d.accept());
  const detail=p.locator('#helpDialog');const click=async l=>touch?l.tap():l.click();
- const nav=async name=>{await click(p.locator('nav [data-id="'+name+'"]'));await waitFor(p,n=>page===n,name)};
+ const nav=async name=>{await clickNav(p,name);await waitFor(p,n=>page===n,name)};
  const action=(a,id)=>p.locator('[data-action="'+a+'"]'+(id===undefined?'':'[data-id="'+id+'"]')+':visible').first();
  const formValues=root=>root.locator('input,textarea,select').evaluateAll(xs=>xs.map(e=>[e.name||e.id,e.value,e.checked??null]));
  let instances=0,keyboard=0,surfaces=0;
