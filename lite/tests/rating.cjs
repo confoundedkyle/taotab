@@ -46,7 +46,7 @@ for(const [w,h] of [[1440,900],[390,844],[320,640]].filter(x=>!process.env.RATIN
  await p.locator('[data-action=logout]').click();await p.locator('#loginform').waitFor();
  const request={format:'taotab-feedback-request/1',interviewId:'synthetic-interview',candidateId:'synthetic-candidate',interviewer:'QA Panelist',interviewTitle:'Synthetic loop',reqTitle:'Synthetic role',candidateLabel:'Synthetic candidate',focus:'Ownership',competencies:['Ownership']};
  await p.locator('#requestFile').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(request))});await p.locator('#openRequest').click();
- const form=p.locator('#responseForm'),rating=form.locator('[name=recommendation]');await rating.selectOption('Strong yes');const panelHint=form.locator('[data-help=rating]');await explain(panelHint,'4/4 · Strong Yes');await dismiss(panelHint);assert.equal(await rating.inputValue(),'Strong yes');
+ assert.match(await p.locator('.panel-guidance').innerText(),/Required: 90 characters/);assert.equal(await p.locator('.panel-guidance a').getAttribute('href'),article);const form=p.locator('#responseForm'),rating=form.locator('[name=recommendation]');await rating.selectOption('Strong yes');const panelHint=form.locator('[data-help=rating]');await explain(panelHint,'4/4 · Strong Yes');await dismiss(panelHint);assert.equal(await rating.inputValue(),'Strong yes');
  assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);console.log('PASS',engine,w+'×'+h,'card, detail, editor, panelist, 1–4 + legacy, article navigation, keyboard/touch, both themes, no record mutation');await ctx.close()
 }
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
