@@ -2,7 +2,7 @@
 
 **When your ATS goes down, recruiting doesn't have to.**
 
-Created by **Kyle Byrd** · [TAOMAXXING on Substack](https://taomaxxing.substack.com/)
+Created by **Kyle Byrd** · A [TAOMAXXING](https://taomaxxing.substack.com/) project
 
 ## taoTAB Lite
 
