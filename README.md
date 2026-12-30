@@ -1,6 +1,6 @@
 # taoTAB · Talent Acquisition Backup
 
-**When your ATS goes down, recruiting doesn't have to.**
+**ATS offline? A+ Plan B.**
 
 Created by **Kyle Byrd** · A [TAOMAXXING](https://taomaxxing.substack.com/) project
 

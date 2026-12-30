@@ -14,7 +14,7 @@ const p=await browser.newPage({viewport:{width,height},hasTouch:width<=620});p.s
 const errors=[],remote=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))remote.push(r.url())});
 const nav=async n=>{await clickNav(p,n);assert.equal(await p.locator('nav [aria-current=page]').count(),1);assert.equal(await p.locator('nav [aria-current=page]').getAttribute('data-id'),n)};
 const noOverflow=async desc=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),desc+' horizontal body overflow');
-await p.goto(url);await noOverflow('start screen');assert.equal(await p.locator('.appfooter > span').innerText(),'taoTAB Lite · Created by Kyle Byrd · A TAOMAXXING project');assert.equal(await p.locator('.appfooter a').getAttribute('href'),'https://taomaxxing.substack.com/');
+await p.goto(url);await noOverflow('start screen');assert.equal(await p.locator('.loginstory h1').innerText(),'ATS offline?\nA+ Plan B.');assert(await p.locator('.loginstory h1').evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&e.scrollWidth<=e.clientWidth+1}),'launch tagline clipped');assert.equal(await p.locator('.appfooter > span').innerText(),'taoTAB Lite · Created by Kyle Byrd · A TAOMAXXING project');assert.equal(await p.locator('.appfooter a').getAttribute('href'),'https://taomaxxing.substack.com/');
 await p.locator('#demo').click();await p.locator('nav').waitFor();await p.waitForFunction(()=>scrollY===0);
 const groupLabels=['Recruiting','Interviewing','Files & Notes','Recovery','Settings & Help'];
 const groups=p.locator('nav > .navgroup');
