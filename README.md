@@ -14,7 +14,8 @@ Use the fictional demo to practice first. Then create an encrypted workspace, ch
 - Encrypted browser autosave and portable JSON state; optional linked local files where the browser supports the File System Access API.
 - CSV import/export and offline panelist feedback requests and responses.
 - Select your primary ATS in Settings. Recovery exports a vendor-aware ZIP for 16 named ATS profiles or generic mapping. Eleven optional local API adapters (including existing-only Oracle and SAP) use a read-only preview and explicit approval; five profiles use reviewed exports or authorized partner integration. API access is not needed for Lite. No adapter is live-tenant certified.
-- Light and dark modes, inline help, and mobile-friendly navigation.
+- A priority-first command center, workload ordered by urgent assignments, semantic status tags, responsive cards and board, clear navigation, and coordinated light/dark themes.
+- Keyboard-accessible inline help, visible search and filter reset, and mobile navigation with a page selector.
 
 Lite is **single-user** and is not an ATS replacement. It cannot provide real-time multi-user collaboration or authenticate panelists. Browser storage can be cleared, and passphrases cannot be recovered. Save encrypted backups in approved storage. Unencrypted exports and feedback files contain sensitive hiring information.
 
