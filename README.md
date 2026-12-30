@@ -1,0 +1,20 @@
+# taoTAB · Talent Acquisition Backup
+
+**When your ATS goes down, recruiting doesn't have to.**
+
+Created by **Kyle Byrd** · [TAOMAXXING on Substack](https://taomaxxing.substack.com/)
+
+## taoTAB Lite
+
+[Open the source file](lite/index.html) and use GitHub's **Download raw file** button to save it as `taoTAB_Lite.html`. Open the downloaded file in a current desktop browser such as Chrome or Edge. No installation, server, ChatGPT login, or subscription is required.
+
+Use the fictional demo to practice first. Then create an encrypted workspace, choose and retain your own 12+ character passphrase, and configure your recruiting process. The supplied source contains fictional demonstration data only; do not commit workspace JSON, candidate files, or other recruiting data into this repository.
+
+- Requisitions, candidate pipeline, interviews, hiring panels, documents, scorecards, feedback, notes, incident and recovery reporting.
+- Encrypted browser autosave and portable JSON state; optional linked local files where the browser supports the File System Access API.
+- CSV import/export and manual ATS reconciliation; offline panelist feedback requests and responses.
+- Light and dark modes, inline help, and mobile-friendly navigation.
+
+Lite is **single-user** and is not an ATS replacement. It cannot provide real-time multi-user collaboration or authenticate panelists. Browser storage can be cleared, and passphrases cannot be recovered. Save encrypted backups in approved storage. Unencrypted exports and feedback files contain sensitive hiring information.
+
+[QA release report and test instructions](lite/QA.md).

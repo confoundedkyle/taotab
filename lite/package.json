@@ -1,0 +1,13 @@
+{
+  "name": "taotab-lite-qa",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Development-only browser regression tests for taoTAB Lite",
+  "scripts": {
+    "test": "node tests/smoke.cjs && node tests/edge.cjs && node tests/accessibility.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3",
+    "playwright": "1.62.1"
+  }
+}
