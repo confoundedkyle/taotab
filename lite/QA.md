@@ -125,3 +125,72 @@ Chromium's 18 core workflow groups, 17 accessibility scans, and all 17 recovery
 profile matrix downloads passed. The matrix verifies that each API-enabled ZIP
 contains the helper and matching license text; export-only ZIPs contain neither.
 All 39 synthetic Python connector tests passed; no live ATS data was used.
+
+## Control-level audit and corrections — December 30, 2026 (Mountain Time)
+
+The earlier workflow/edge suites exercised page navigation, field submission and
+persistence, but did **not** click every individual information control and check
+its rendered text against the viewport. This was a coverage gap. On the
+previous release, a targeted reproduction observed 28 clipped, obscured or
+otherwise unusable help-control interactions among 106 attempted before a
+mobile document-editor popup blocked the Cancel button. A separate reproducible
+test showed that an entered leading blank line was stored but stripped from
+the textarea when reopening the edit dialog (the HTML textarea parser discards
+the first newline). Editing and saving could thus silently lose that line.
+
+### Fixes
+
+- Replaced absolute/fixed, sometimes clipped help popovers with a viewport-safe
+  native modal information dialog. All 28 topics have nonempty text and a
+  human-readable heading. Information controls are actual buttons with clear
+  accessible names and touch-sized hit areas; input-associated buttons are
+  outside their field labels, so they do not open a file chooser, toggle an
+  option, or submit the form.
+- The information dialog opens above the relevant page or record editor,
+  supports explicit Close and Escape, restores keyboard focus to the initiating
+  button, and does not change draft input values or dismiss the underlying editor.
+  Added contextual help to record editors and priority/incident controls.
+- Preserved leading and subsequent newlines when rendering saved multiline
+  fields. Date/time inputs now accept valid seconds from existing records
+  without a native minute-step validation conflict.
+
+### Dedicated regression gate
+
+`npm run test:controls` now executes both `tests/help-controls.cjs` and
+`tests/text-controls.cjs`; the default `npm test` includes this gate.
+Tests use real user-side clicks, emulated touchscreen taps and keyboard
+interaction on file:// HTML, not direct application mutation. Help checks verify
+actual message text, bounding boxes, hit testing/visibility, close/focus behavior,
+and unchanged form values. The textbox checks click and type on each input,
+verify immediate values, native required/number/email constraints and app-level
+validation, save new and edited records, reopen and compare every field, and
+close/unlock the encrypted workspace to recheck persisted data. They cover
+login, searches, stage settings, all eight record editors with their ATS mapping
+and scorecard fields, and the separate panelist feedback form/JSON download.
+
+| Browser engine | Viewports | Information-control placements | Text-entry interactions | Saved/reopened field checks |
+|---|---|---:|---:|---:|
+| Chromium 158 | 1440×900, 390×844, 320×640 | 240/240 | 303/303 | 399/399 |
+| Firefox 137 (Playwright 1.52.0) | same three viewports | 240/240 | 303/303 | 399/399 |
+| WebKit 26.5 (Linux; Safari engine) | same three viewports | 240/240 | 303/303 | 399/399 |
+| **Total** | **9 browser/viewport combinations** | **720/720** | **909/909** | **1,197/1,197** |
+
+Each layout covered 80 help-button placements across 32 page, editor and
+standalone feedback surfaces, 28 distinct help topics (including the targeted
+note edit check, run separately for each viewport), 101 text entries, 133
+saved/reopened field checks, 42 select interactions, and 34 validation
+assertions. Every distinct help topic was also opened and dismissed by keyboard
+on desktop in all three engines; mobile runs used touch emulation, including
+390px dark mode and a narrower 320px layout. Visually inspected the mobile
+attachment-help dialog and the restored document editor; no clipping or
+occlusion remained.
+
+Re-ran the original 18 workflow groups, 11 edge-case groups, all 17 ATS profile
+ZIP checks, the license check, 20 Chromium accessibility scans (including
+three open-help-dialog scans), and all 39 connector tests; all passed.
+No network calls or uncaught page errors in the control suites. Native OS
+file pickers, actual Android/iOS devices, native Safari and live ATS tenants
+still require acceptance testing; these automated results do not certify those.
+
+Keep the dedicated control checks in the pre-release gate rather than treating
+page-level workflow success as equivalent to verifying individual controls.
