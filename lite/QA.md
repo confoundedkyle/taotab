@@ -60,3 +60,34 @@ Set `CHROMIUM_PATH` to an installed Chromium executable if needed; set `AXE_PATH
 - Lite has no multi-user synchronization, external calendar integration, authenticated panelist identity, server, or ATS integration. This is intentionally a continuity tool; not a penetration test or a certification for production handling of personal data.
 
 Use fictional data first. Before updating an existing installation, download an encrypted backup from your current file and keep it in approved storage; open the backup in the new file if needed. Never store candidate data or passphrases in GitHub.
+
+## ATS recovery and cross-browser follow-up — December 29, 2026
+
+The prior browser limitations above are superseded by these additional tests. Tested the local file entry point, using fictional candidate records and isolated browser profiles; no live ATS calls or actual production credentials.
+
+| Engine | End-to-end workflow groups | Edge-case groups | ATS ZIP/profile groups |
+|---|---:|---:|---:|
+| Chromium 158 (Playwright 1.62.1) | 18/18 | 11/11 | 4/4 |
+| Firefox 151 (Playwright 1.61.0) | 18/18 | 11/11 | 4/4 |
+| WebKit 26.5 (Playwright 1.62.1, Linux) | 18/18 | 11/11 | 4/4 |
+
+Firefox 137 (Playwright 1.52.0) also passed these workflow, edge and package groups after adapting the test harness to poll browser state without CSP-blocked eval. Firefox 153's browser process failed to initialize its graphics compositor in the test environment; Firefox 151 completed the tests. Linux WebKit is the Safari engine, not an actual macOS/iOS Safari installation. A native Safari acceptance pass remains necessary.
+
+Re-ran 17 Chromium automated WCAG A/AA accessibility scans without violations. Verified all three recovery-profile ZIP formats (including nested Greenhouse resume ZIP), CRC integrity using Python's zipfile, original attachment bytes, CSV exclusion/review, demo marker, embedded helper content, no outgoing network while using Lite, and profile persistence after encrypted unlock. The optional direct linked-file picker still needs a native Windows acceptance run; mocked file-handle logic was exercised in all three tested engines. Manual download/restore works when a browser does not support the picker.
+
+**Connector QA: 14/14 synthetic HTTP contract and local orchestration tests passed.** Tested both provider-specific payloads, existing matches, new candidate/application creation, guarded stage moves, privacy settings for historical notes and file uploads, duplicate prevention, already reconciled revision exclusion, malformed input/demo refusal, ambiguous identities, closed jobs, read-only preview, spreadsheet review and verified-result CSV output, and journal protection after an uncertain write. The live ATS API clients were not used with production credentials; live tenant/sandbox acceptance and permission checks are still required.
+
+The recovery release adds:
+- Workspace ATS profile (Ashby, Greenhouse Harvest v3, Generic) and optional explicit job, candidate, application, stage and baseline IDs.
+- Complete ZIP export with unmapped-review CSV, vendor-specific candidate/follow-up/resume packages, original documents/attachment index and complete readable JSON.
+- Local review-first API helper with no credentials in the HTML, private notes and safe file types, optional non-terminal stage moves, exact ATS matches, explicit approval and operation journal.
+- Native scorecard creation, scheduling, job/approval creation, hire/reject/offer actions and hiring team assignment remain manual by design, to avoid bypassing approvals or triggering unreviewed workflows.
+
+Development-only:
+```sh
+npm test
+npm run test:connectors
+BROWSER_ENGINE=firefox node tests/smoke.cjs
+BROWSER_ENGINE=webkit node tests/ats-package.cjs
+```
+See [ATS_RECOVERY.md](ATS_RECOVERY.md) for permissions, provider documentation, import steps and supported operations.
